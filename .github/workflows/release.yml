@@ -1,6 +1,7 @@
 name: Release archive
 on:
   push:
+    branches: ['develop']
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -30,6 +31,10 @@ jobs:
           mkdir -p dist
           git archive --format=tar --prefix=multismtp/ HEAD -- setup.php hook.php config.php prototype.php profile.php tab.php front locales templates LICENSE README.md README.ru.md CHANGELOG.md SECURITY.md | gzip -n > "dist/glpi-multismtp-$version.tar.gz"
           (cd dist && sha256sum *.tar.gz > SHA256SUMS)
+      - name: Verify package
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          tar -tzf dist/*.tar.gz
       - uses: actions/upload-artifact@v4
         with:
           name: multismtp-package
