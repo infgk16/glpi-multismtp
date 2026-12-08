@@ -42,6 +42,12 @@ final class MultiSMTPConfig {
     }
     public static function save(int $id,array $post): void {
         global $DB;
+        // Reject malformed form fields rather than coercing arrays to strings.
+        foreach (['mode','host','port','security','username','password','envelope_sender','clear_password'] as $field) {
+            if (isset($post[$field]) && !is_string($post[$field]) && !is_int($post[$field])) {
+                throw new RuntimeException('Invalid SMTP configuration field');
+            }
+        }
         $old=self::read($id);
         $mode=(string)($post['mode']??'');
         if (!in_array($mode,['inherit','global','custom'],true)) { throw new RuntimeException('Invalid mode'); }
