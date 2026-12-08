@@ -1,0 +1,21 @@
+name: Coding standards
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+      - name: Install GLPI coding standard outside the plugin
+        run: |
+          mkdir -p "$RUNNER_TEMP/multismtp-qa"
+          cd "$RUNNER_TEMP/multismtp-qa"
+          composer require --dev --no-interaction glpi-project/coding-standard
+      - name: Report coding standard violations
+        run: |
+          "$RUNNER_TEMP/multismtp-qa/vendor/bin/phpcs" -p --standard="$RUNNER_TEMP/multismtp-qa/vendor/glpi-project/coding-standard/GlpiStandard/" --extensions=php .
