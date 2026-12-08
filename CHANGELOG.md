@@ -1,0 +1,32 @@
+## 0.5.0
+
+- Retag pending notifications on activation.
+- Refuse normal deactivation and uninstall while mail is pending.
+- Require fresh credentials when SMTP endpoint or identity changes.
+- Rename routing classes; add isolated lifecycle tests.
+- Document remaining lifecycle bypasses.
+
+## 0.4.2
+- Seed default SMTP read/update for GLPI super-admin profiles with configuration update permission independently of the installing session.
+- Repair zero rights for these profiles on install/update; preserve other existing grants.
+
+## 0.4.1
+- Dedicated profile permissions (read/update), scoped to entities.
+- Global administrators can delegate SMTP management; existing grants preserved on upgrade.
+- Read-only UI and server-side write/test checks.
+
+# Changelog
+
+## 0.4.0 — Development release
+- Restrict SMTP configuration and test sending to configuration administrators with root and target entity access and entity update permission.
+- Use GLPI gettext domain `multismtp`; provide English and Russian catalogs.
+- Display effective SMTP profile; associate form labels with fields.
+- Reject unknown controller actions.
+- Add license, security policy, CI and isolated access tests.
+- Preserve 0.3.0 SMTP transport and database schema.
+
+## 0.3.0
+- Mandatory STARTTLS guard for Symfony Mailer 6.4, TLS certificate validation, separate SMTP envelope sender.
+
+## 0.2.3
+- Individual entity SMTP profiles and compatibility fixes for Symfony 6.4.

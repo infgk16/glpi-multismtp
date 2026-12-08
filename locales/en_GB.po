@@ -1,0 +1,99 @@
+# English (United Kingdom) translations for MultiSMTP.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the MultiSMTP project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MultiSMTP 0.4.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 19:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en_GB\n"
+"Language-Team: en_GB <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Inherit"
+msgstr "Inherit"
+
+msgid "Global GLPI settings"
+msgstr "Global GLPI settings"
+
+msgid "Custom SMTP"
+msgstr "Custom SMTP"
+
+msgid "SMTP host"
+msgstr "SMTP host"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Encryption"
+msgstr "Encryption"
+
+msgid "None (test only)"
+msgstr "None (test only)"
+
+msgid "Username (empty = no authentication)"
+msgstr "Username (empty = no authentication)"
+
+msgid "Password (empty = keep saved)"
+msgstr "Password (empty = keep saved)"
+
+msgid "Clear saved password"
+msgstr "Clear saved password"
+
+msgid "TLS certificate verification is mandatory."
+msgstr "TLS certificate verification is mandatory."
+
+msgid "Envelope sender (optional)"
+msgstr "Envelope sender (optional)"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Test recipient"
+msgstr "Test recipient"
+
+msgid "Test saved settings"
+msgstr "Test saved settings"
+
+msgid "MultiSMTP: settings saved"
+msgstr "MultiSMTP: settings saved"
+
+msgid "MultiSMTP: test sent"
+msgstr "MultiSMTP: test sent"
+
+msgid "MultiSMTP: operation failed; check settings and mail server"
+msgstr "MultiSMTP: operation failed; check settings and mail server"
+
+msgid "Effective SMTP profile"
+msgstr "Effective SMTP profile"
+
+msgid "SMTP settings"
+msgstr "SMTP settings"
+
+msgid "No access"
+msgstr "No access"
+
+msgid "Read only"
+msgstr "Read only"
+
+msgid "Read and update"
+msgstr "Read and update"
+
+msgid ""
+"Grant update only to trusted users: SMTP settings permit outbound network"
+" connections."
+msgstr ""
+"Grant update only to trusted users: SMTP settings permit outbound network"
+" connections."
+

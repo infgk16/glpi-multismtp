@@ -1,0 +1,100 @@
+# Russian (Russia) translations for MultiSMTP.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the MultiSMTP project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MultiSMTP 0.4.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 19:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ru_RU\n"
+"Language-Team: ru_RU <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Inherit"
+msgstr "Наследовать"
+
+msgid "Global GLPI settings"
+msgstr "Глобальные настройки GLPI"
+
+msgid "Custom SMTP"
+msgstr "Индивидуальный SMTP"
+
+msgid "SMTP host"
+msgstr "SMTP-сервер"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Encryption"
+msgstr "Шифрование"
+
+msgid "None (test only)"
+msgstr "Без шифрования (для тестов)"
+
+msgid "Username (empty = no authentication)"
+msgstr "Логин (пусто — без авторизации)"
+
+msgid "Password (empty = keep saved)"
+msgstr "Пароль (пусто — сохранить прежний)"
+
+msgid "Clear saved password"
+msgstr "Удалить сохранённый пароль"
+
+msgid "TLS certificate verification is mandatory."
+msgstr "Проверка сертификата TLS обязательна."
+
+msgid "Envelope sender (optional)"
+msgstr "Envelope Sender (необязательно)"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Test recipient"
+msgstr "Получатель тестового письма"
+
+msgid "Test saved settings"
+msgstr "Проверить сохранённые настройки"
+
+msgid "MultiSMTP: settings saved"
+msgstr "MultiSMTP: настройки сохранены"
+
+msgid "MultiSMTP: test sent"
+msgstr "MultiSMTP: тестовое письмо отправлено"
+
+msgid "MultiSMTP: operation failed; check settings and mail server"
+msgstr "MultiSMTP: ошибка операции; проверьте настройки и почтовый сервер"
+
+msgid "Effective SMTP profile"
+msgstr "Используемый SMTP-профиль"
+
+msgid "SMTP settings"
+msgstr "Настройки SMTP"
+
+msgid "No access"
+msgstr "Нет доступа"
+
+msgid "Read only"
+msgstr "Только чтение"
+
+msgid "Read and update"
+msgstr "Чтение и изменение"
+
+msgid ""
+"Grant update only to trusted users: SMTP settings permit outbound network"
+" connections."
+msgstr ""
+"Предоставляйте право изменения только доверенным пользователям: настройки"
+" SMTP позволяют инициировать исходящие сетевые подключения."
+

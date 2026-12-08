@@ -1,0 +1,5 @@
+# Security policy
+
+This project is maintained by infgk16. Development releases are not production-supported. Report suspected security issues privately via GitHub private vulnerability reporting if enabled; otherwise request a private contact channel from the maintainer without disclosing exploit details publicly. Never include SMTP passwords, GLPI keys or real notification content.
+
+SMTP configuration permits outbound network access from GLPI. Grant SMTP update only to trusted profiles; delegated administrators may initiate outbound connections and use inherited SMTP profiles. Restrict SMTP egress at the network layer. TLS certificate validation is mandatory for custom TLS profiles. Plain SMTP is intended for isolated test systems only. Protect database backups and GLPI encryption keys.

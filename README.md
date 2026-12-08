@@ -1,0 +1,21 @@
+# MultiSMTP for GLPI — 0.5.0 (development release)
+
+Entity-specific SMTP profiles with native GLPI notification queue and templates.
+Created and maintained by **infgk16**. Developed with assistance from OpenAI ChatGPT.
+License: GPL-3.0-or-later. Target: GLPI 11, Symfony Mailer 6.4.
+
+## Upgrade
+Pause queue processing and notification creation (maintenance window), back up database and plugin directory, disable plugin, replace directory, install/update and enable. Do not uninstall during upgrade: uninstall deletes all SMTP profiles and passwords. Verify configuration before resuming mail. Existing active queue entries are tagged during installation/update.
+
+## Security
+Custom TLS profiles require certificate verification and TLS 1.2 or newer. Plain SMTP is for test environments without authentication only. STARTTLS on Symfony 6.4 uses a command guard that denies authentication or message delivery without successful TLS negotiation. No automatic fallback on SMTP errors. Global mode uses native GLPI transport and its settings. Configure From and Reply-To in entity notification settings. Envelope sender is separate from the visible From header. Custom OAuth is not implemented.
+
+## Limitations
+This is a development release, not Marketplace approved. The normal GLPI activate hook retags existing pending mail; normal deactivation and uninstall refuse a nonempty pending mail queue. Pause notification creation and workers before lifecycle operations: the check is not atomic. GLPI-wide plugin suspension, upgrades, manual file removal and other bypasses can still send queued mail through the global transport and expose the internal entity header. Do not suspend plugins while mail is pending. Other plugins overriding the mailer are not supported; conflict detection is not implemented. The integration uses GLPI setMailer and must be retested after GLPI updates. SMTP rights are assigned in Administration > Profiles > MultiSMTP; grant update only to trusted users. Test mail uses saved configuration. Changing host, port, security or username requires re-entering the password for authenticated profiles. Uninstall deletes SMTP profiles and rights. English/Russian gettext catalogs are included. Marketplace installation and full security review remain pending.
+
+## Tests
+`php tests/tls-guard.php` runs six simulated SMTP command guard checks, not a real SMTP session. Run `php tests/access.php` for eleven isolated authorization checks. Run PHP lint on all files. Live GLPI, TLS certificate rejection, STARTTLS downgrade, mixed queue, inheritance, permissions/CSRF, lifecycle and Marketplace installation still require testing.
+
+On install/update, GLPI super-admin profiles with configuration update permission receive read/update if their MultiSMTP right is missing or zero. Existing nonzero rights and other profiles are preserved. Entity checks remain in force.
+
+Run `php tests/lifecycle.php` for isolated queue lifecycle and credential-change checks.
