@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <name>MultiSMTP</name>
+  <key>multismtp</key>
+  <state>stable</state>
+  <description>
+    <short>
+      <en>Entity-specific SMTP profiles for GLPI.</en>
+      <ru>Индивидуальные настройки SMTP для организаций GLPI.</ru>
+    </short>
+    <long>
+      <en>Use separate SMTP accounts for entities, with inherited settings, TLS, delegated permissions and the native notification queue. No GLPI core modifications are required.</en>
+      <ru>Отдельные SMTP-аккаунты организаций, наследование настроек, TLS, разграничение прав и штатная очередь уведомлений. Изменения ядра GLPI не требуются.</ru>
+    </long>
+  </description>
+  <homepage>https://github.com/infgk16/glpi-multismtp</homepage>
+  <download>https://github.com/infgk16/glpi-multismtp/releases</download>
+  <issues>https://github.com/infgk16/glpi-multismtp/issues</issues>
+  <readme>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/README.md</readme>
+  <authors><author>infgk16</author></authors>
+  <!-- Draft only. Add verified compatibility and real release download URL before catalog submission. -->
+  <versions/>
+  <langs><lang>en_GB</lang><lang>ru_RU</lang></langs>
+  <license>GPL v3+</license>
+  <tags>
+    <en><tag>smtp</tag><tag>notifications</tag></en>
+    <ru><tag>smtp</tag><tag>уведомления</tag></ru>
+  </tags>
+</root>
