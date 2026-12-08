@@ -3,21 +3,13 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  phpcs:
+  php-cs-fixer:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          tools: composer
-      - name: Install GLPI coding standard outside the plugin
-        run: |
-          mkdir -p "$RUNNER_TEMP/multismtp-qa"
-          cd "$RUNNER_TEMP/multismtp-qa"
-          printf '%s\n' '{}' > composer.json
-          composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-          composer require --dev --no-interaction glpi-project/coding-standard:0.9.0
-      - name: Report coding standard violations
-        run: |
-          "$RUNNER_TEMP/multismtp-qa/vendor/bin/phpcs" -p --standard="$RUNNER_TEMP/multismtp-qa/vendor/glpi-project/coding-standard/GlpiStandard/" --extensions=php .
+          tools: php-cs-fixer:3
+      - name: Check formatting
+        run: php-cs-fixer check --config=.php-cs-fixer.php --diff --verbose --show-progress=none
