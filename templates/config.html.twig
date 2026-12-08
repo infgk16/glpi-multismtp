@@ -30,14 +30,24 @@
       <p class="text-muted">{{ __('TLS certificate verification is mandatory.', 'multismtp') }}</p>
       {% if editable %}
         <button type="submit" class="btn btn-primary" name="action" value="save">{{ __('Save', 'multismtp') }}</button>
+      {% endif %}
+    </fieldset>
+    {% if not editable and rotate %}
+      <hr>
+      <div class="mb-2">
+        <label for="msmtp-rotate">{{ __('New SMTP password', 'multismtp') }}</label>
+        <input id="msmtp-rotate" class="form-control" name="password" type="password" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary" name="action" value="password">{{ __('Change password', 'multismtp') }}</button>
+    {% endif %}
+    {% if testable %}
         <hr>
         <div class="mb-2">
           <label for="msmtp-test_to">{{ __('Test recipient', 'multismtp') }}</label>
           <input id="msmtp-test_to" class="form-control" name="test_to" type="email" autocomplete="off">
         </div>
         <button type="submit" class="btn btn-secondary" name="action" value="test">{{ __('Test saved settings', 'multismtp') }}</button>
-      {% endif %}
-    </fieldset>
+    {% endif %}
   </form>
 </div>
 {% endautoescape %}

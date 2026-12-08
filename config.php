@@ -2,6 +2,41 @@
 final class MultiSMTPConfig {
     const TABLE = 'glpi_plugin_multismtp_configs';
     const RIGHT = 'plugin_multismtp_config';
+    const ROTATE_PASSWORD = 256;
+    public static function canTest(Entity $entity): bool {
+        return self::canView($entity);
+    }
+    public static function canRotatePassword(Entity $entity): bool {
+        return self::canView($entity)
+            && $entity->can($entity->getID(), UPDATE)
+            && (Session::haveRight(self::RIGHT, UPDATE) || Session::haveRight(self::RIGHT, self::ROTATE_PASSWORD));
+    }
+    public static function hasOwnAuthenticatedProfile(array $row): bool {
+        return isset($row['id']) && $row['mode'] === 'custom'
+            && $row['username'] !== '' && in_array($row['security'], ['ssl','starttls'], true);
+    }
+    public static function rotatePassword(Entity $entity, $password): void {
+        global $DB;
+        if (!self::canRotatePassword($entity) || !is_string($password) || $password === '') {
+            throw new RuntimeException('Invalid password change');
+        }
+        $id=(int)$entity->getID();
+        $row=self::read($id);
+        if (!self::hasOwnAuthenticatedProfile($row)) {
+            throw new RuntimeException('No local authenticated SMTP profile');
+        }
+        $encrypted=(new GLPIKey())->encrypt($password);
+        if (!is_string($encrypted) || $encrypted === '' || $encrypted === $password) {
+            throw new RuntimeException('Unable to encrypt SMTP password');
+        }
+        // Only update the password on the existing local profile; never use POST connection settings.
+        if (!$DB->update(self::TABLE,['password'=>$encrypted],[
+            'id'=>$row['id'],'entities_id'=>$id,'mode'=>'custom',
+            'host'=>$row['host'],'port'=>$row['port'],'security'=>$row['security'],'username'=>$row['username'],
+        ])) {
+            throw new RuntimeException('Unable to save SMTP password');
+        }
+    }
     public static function canView(Entity $entity): bool {
         return Session::haveRight(self::RIGHT, READ)
             && Session::haveAccessToEntity((int)$entity->getID())

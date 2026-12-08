@@ -16,7 +16,7 @@ class PluginMultismtpProfile extends CommonGLPI {
             'profile_id'=>$id,
             'csrf'=>Session::getNewCSRFToken(),
             'rights'=>(int)($rights[MultiSMTPConfig::RIGHT]??0),
-            'options'=>[0=>__('No access','multismtp'),READ=>__('Read only','multismtp'),READ|UPDATE=>__('Read and update','multismtp')],
+            'options'=>[0=>__('No access','multismtp'),READ=>__('Read and test','multismtp'),READ|MultiSMTPConfig::ROTATE_PASSWORD=>__('Read, test and change password','multismtp'),READ|UPDATE=>__('Full access','multismtp')],
         ]);
         return true;
     }

@@ -25,6 +25,8 @@ class PluginMultismtpConfig extends CommonGLPI {
             'url'=>$CFG_GLPI['root_doc'].'/plugins/multismtp/front/config.form.php',
             'entity_id'=>$id,
             'editable'=>MultiSMTPConfig::canManage($item),
+            'rotate'=>MultiSMTPConfig::canRotatePassword($item) && MultiSMTPConfig::hasOwnAuthenticatedProfile($r),
+            'testable'=>MultiSMTPConfig::canTest($item),
             'csrf'=>Session::getNewCSRFToken(),
             'source'=>$source,
             'fields'=>$fields,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 — Test release
+
+- Four SMTP permission levels; read access permits test mail using saved settings.
+- Separate password rotation permission, limited to local authenticated SMTP profiles and native entity update rights.
+- Preserve existing permission masks and database schema.
+- Extend access tests and translations.
+
 ## 0.9.0 — Test release
 
 - Render entity and profile forms using GLPI Twig templates.

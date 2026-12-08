@@ -97,3 +97,18 @@ msgstr ""
 "Grant update only to trusted users: SMTP settings permit outbound network"
 " connections."
 
+
+msgid "Read and test"
+msgstr "Read and test"
+
+msgid "Read, test and change password"
+msgstr "Read, test and change password"
+
+msgid "Full access"
+msgstr "Full access"
+
+msgid "New SMTP password"
+msgstr "New SMTP password"
+
+msgid "Change password"
+msgstr "Change password"

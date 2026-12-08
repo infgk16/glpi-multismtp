@@ -5,11 +5,20 @@ Session::checkLoginUser();
 if ($_SERVER['REQUEST_METHOD']!=='POST' || !Plugin::isPluginActive('multismtp')) { http_response_code(403); exit; }
 $id=filter_var($_POST['entities_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
 $entity=new Entity();
-if ($id===false || $id===null || !$entity->getFromDB($id) || !MultiSMTPConfig::canManage($entity)) { http_response_code(403); exit; }
-if (!in_array($_POST['action'] ?? '', ['save','test'], true)) { http_response_code(400); exit; }
+if ($id===false || $id===null || !$entity->getFromDB($id) || !MultiSMTPConfig::canView($entity)) { http_response_code(403); exit; }
+$action=$_POST['action']??'';
+if (!in_array($action, ['save','test','password'], true)) { http_response_code(400); exit; }
+if (($action==='save' && !MultiSMTPConfig::canManage($entity))
+    || ($action==='password' && !MultiSMTPConfig::canRotatePassword($entity))
+    || ($action==='test' && !MultiSMTPConfig::canTest($entity))) { http_response_code(403); exit; }
 try {
     if (($_POST['action']??'')==='save') { MultiSMTPConfig::save($id,$_POST); Session::addMessageAfterRedirect(__('MultiSMTP: settings saved','multismtp')); }
-    elseif (($_POST['action']??'')==='test') {
+    elseif ($action==='password') {
+        MultiSMTPConfig::rotatePassword($entity,$_POST['password']??null);
+        Session::addMessageAfterRedirect(__('MultiSMTP: settings saved','multismtp'));
+    }
+    elseif ($action==='test') {
+        if (!is_string($_POST['test_to']??null)) { throw new RuntimeException('Invalid test recipient'); }
         $to=trim((string)($_POST['test_to']??''));
         if (!GLPIMailer::validateAddress($to)) { throw new RuntimeException('Invalid test recipient'); }
         $from=Entity::getUsedConfig('from_email',$id,'from_email','');
