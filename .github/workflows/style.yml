@@ -15,6 +15,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/multismtp-qa"
           cd "$RUNNER_TEMP/multismtp-qa"
+          printf '%s\n' '{}' > composer.json
           composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer require --dev --no-interaction glpi-project/coding-standard:0.9.0
       - name: Report coding standard violations
