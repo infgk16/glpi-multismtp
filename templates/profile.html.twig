@@ -1,0 +1,17 @@
+{% autoescape 'html' %}
+<div class="card p-3">
+  <h3>MultiSMTP</h3>
+  <form method="post" action="{{ url }}">
+    <input type="hidden" name="profiles_id" value="{{ profile_id }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+    <label for="multismtp-right">{{ __('SMTP settings', 'multismtp') }}</label>
+    <select class="form-select" id="multismtp-right" name="rights">
+      {% for mask, label in options %}
+        <option value="{{ mask }}"{% if mask == rights %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <p class="text-muted">{{ __('Grant update only to trusted users: SMTP settings permit outbound network connections.', 'multismtp') }}</p>
+    <button class="btn btn-primary" type="submit">{{ __('Save', 'multismtp') }}</button>
+  </form>
+</div>
+{% endautoescape %}
