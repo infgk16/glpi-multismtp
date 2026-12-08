@@ -63,4 +63,4 @@ check(!MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 465, 'ssl'
 check(MultiSMTPConfig::credentialsChanged($old, 'other.example.test', 465, 'ssl', 'user'), 'host change');
 check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 587, 'ssl', 'user'), 'port change');
 check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 465, 'starttls', 'user'), 'security change');
-check(MultiSMTPConfig::credentialsChanged($old,'smtp.example.test',465,'ssl','other'),'username change');
+check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 465, 'ssl', 'other'), 'username change');
