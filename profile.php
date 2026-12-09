@@ -10,7 +10,7 @@ class PluginMultismtpProfile extends CommonGLPI
     }
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        return $item instanceof Profile && $item->getID() > 0 && MultiSMTPConfig::canGrant() && $item->can($item->getID(), UPDATE) ? 'MultiSMTP' : '';
+        return $item instanceof Profile && $item->getID() > 0 && MultiSMTPConfig::canGrant() && $item->can($item->getID(), UPDATE) ? self::createTabEntry('MultiSMTP', icon: 'ti ti-mail') : '';
     }
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {

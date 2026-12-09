@@ -10,7 +10,7 @@ class PluginMultismtpConfig extends CommonGLPI
     }
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        return $item instanceof Entity && MultiSMTPConfig::canView($item) ? 'SMTP' : '';
+        return $item instanceof Entity && MultiSMTPConfig::canView($item) ? self::createTabEntry('SMTP', icon: 'ti ti-mail') : '';
     }
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
