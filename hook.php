@@ -73,7 +73,11 @@ function plugin_multismtp_uninstall(): bool
     if (!ProfileRight::deleteProfileRights(['plugin_multismtp_config'])) {
         return false;
     }
-    return (bool) $DB->doQuery('DROP TABLE IF EXISTS `glpi_plugin_multismtp_configs`');
+    if (!$DB->doQuery('DROP TABLE IF EXISTS `glpi_plugin_multismtp_configs`')) {
+        return false;
+    }
+    Config::deleteConfigurationValues('plugin:multismtp', ['log_level']);
+    return true;
 }
 
 function plugin_multismtp_has_pending_mail(): bool

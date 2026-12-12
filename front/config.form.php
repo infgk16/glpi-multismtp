@@ -14,22 +14,29 @@ if ($id === false || $id === null || !$entity->getFromDB($id) || !MultiSMTPConfi
     exit;
 }
 $action = $_POST['action'] ?? '';
-if (!in_array($action, ['save','test','password'], true)) {
+if (!in_array($action, ['save','test','password','logging'], true)) {
     http_response_code(400);
     exit;
 }
 if (($action === 'save' && !MultiSMTPConfig::canManage($entity))
     || ($action === 'password' && !MultiSMTPConfig::canRotatePassword($entity))
-    || ($action === 'test' && !MultiSMTPConfig::canTest($entity))) {
+    || ($action === 'test' && !MultiSMTPConfig::canTest($entity))
+    || ($action === 'logging' && ($id !== 0 || !MultiSMTPConfig::canGrant()))) {
     http_response_code(403);
     exit;
 }
 try {
     if (($_POST['action'] ?? '') === 'save') {
         MultiSMTPConfig::save($id, $_POST);
+        MultiSMTPLogger::audit((int) Session::getLoginUserID(), $id, 'config_updated');
         Session::addMessageAfterRedirect(__('MultiSMTP: settings saved', 'multismtp'));
     } elseif ($action === 'password') {
         MultiSMTPConfig::rotatePassword($entity, $_POST['password'] ?? null);
+        MultiSMTPLogger::audit((int) Session::getLoginUserID(), $id, 'password_changed');
+        Session::addMessageAfterRedirect(__('MultiSMTP: settings saved', 'multismtp'));
+    } elseif ($action === 'logging') {
+        MultiSMTPLogger::setLevel($_POST['log_level'] ?? null);
+        MultiSMTPLogger::audit((int) Session::getLoginUserID(), $id, 'logging_updated');
         Session::addMessageAfterRedirect(__('MultiSMTP: settings saved', 'multismtp'));
     } elseif ($action === 'test') {
         if (!is_string($_POST['test_to'] ?? null)) {
@@ -53,7 +60,7 @@ try {
         if (!empty($CFG_GLPI['smtp_sender'])) {
             $mail->sender($CFG_GLPI['smtp_sender']);
         }
-        (new MultiSMTPRoutingTransport())->deliver($id, $mail);
+        (new MultiSMTPRoutingTransport())->deliver($id, $mail, true);
         Session::addMessageAfterRedirect(__('MultiSMTP: test sent', 'multismtp'));
     }
 } catch (Throwable $e) {

@@ -30,6 +30,7 @@ class PluginMultismtpConfig extends CommonGLPI
             ['name' => 'username','label' => __('Username (empty = no authentication)', 'multismtp'),'value' => $r['username'],'type' => 'text'],
             ['name' => 'envelope_sender','label' => __('Envelope sender (optional)', 'multismtp'),'value' => $r['envelope_sender'],'type' => 'text'],
         ];
+        $manageLogging = $id === 0 && MultiSMTPConfig::canGrant();
         TemplateRenderer::getInstance()->display('@multismtp/config.html.twig', [
             'url' => $CFG_GLPI['root_doc'] . '/plugins/multismtp/front/config.form.php',
             'entity_id' => $id,
@@ -38,6 +39,8 @@ class PluginMultismtpConfig extends CommonGLPI
             'testable' => MultiSMTPConfig::canTest($item),
             'csrf' => Session::getNewCSRFToken(),
             'source' => $source,
+            'manage_logging' => $manageLogging,
+            'log_level' => $manageLogging ? MultiSMTPLogger::level() : null,
             'fields' => $fields,
         ]);
         return true;

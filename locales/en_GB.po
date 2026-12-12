@@ -112,3 +112,15 @@ msgstr "New SMTP password"
 
 msgid "Change password"
 msgstr "Change password"
+
+msgid "Global logging level"
+msgstr "Global logging level"
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Errors and audit"
+msgstr "Errors and audit"
+
+msgid "Detailed logging"
+msgstr "Detailed logging"

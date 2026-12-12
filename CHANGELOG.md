@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.3 — Test release
+
+- Add global logging levels: off, errors and audit (default), detailed.
+- Log SMTP submission outcome, duration, effective profile and sanitized failure categories.
+- Audit successful entity configuration and password changes without logging secrets.
+
 ## 0.9.2 — Test release
 
 - Default to native GLPI SMTP for entities without a saved profile; inheritance is explicit.

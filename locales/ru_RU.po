@@ -113,3 +113,15 @@ msgstr "Новый пароль SMTP"
 
 msgid "Change password"
 msgstr "Изменить пароль"
+
+msgid "Global logging level"
+msgstr "Глобальный уровень журналирования"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Errors and audit"
+msgstr "Ошибки и аудит"
+
+msgid "Detailed logging"
+msgstr "Подробный журнал"

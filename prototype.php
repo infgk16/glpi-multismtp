@@ -77,17 +77,37 @@ final class MultiSMTPRoutingTransport implements TransportInterface
         $headers = $message->getHeaders();
         $header = $headers->get('X-MultiSMTP-Entity-ID');
         if (!$header || !ctype_digit($header->getBodyAsString())) {
-            throw new TransportException('MultiSMTP: missing or invalid entity header; tag existing queue first');
+            $error = new TransportException('MultiSMTP: missing or invalid entity header; tag existing queue first');
+            MultiSMTPLogger::invalidHeader($error);
+            throw $error;
         }
         $id = (int) $header->getBodyAsString();
         $headers->remove('X-MultiSMTP-Entity-ID');
         return $this->deliver($id, $message);
     }
-    public function deliver(int $id, Email $message): ?SentMessage
+    public function deliver(int $id, Email $message, bool $test = false): ?SentMessage
+    {
+        $started = microtime(true);
+        $profile = 'unresolved';
+        $key = null;
+        try {
+            $row = MultiSMTPConfig::resolve($id);
+            $key = $row['mode'] === 'global' ? 'global' : 'entity:' . $row['entities_id'];
+            $profile = $row['mode'] === 'global' ? 'global' : ((int) $row['entities_id'] === $id ? 'custom' : 'inherited:' . (int) $row['entities_id']);
+            $result = $this->sendProfile($key, $row, $message);
+        } catch (\Throwable $e) {
+            if ($key !== null) {
+                unset($this->pool[$key]);
+            }
+            MultiSMTPLogger::delivery($id, $profile, $test, $started, $e);
+            throw $e;
+        }
+        MultiSMTPLogger::delivery($id, $profile, $test, $started);
+        return $result;
+    }
+    private function sendProfile(string $key, array $row, Email $message): ?SentMessage
     {
         global $CFG_GLPI;
-        $row = MultiSMTPConfig::resolve($id);
-        $key = $row['mode'] === 'global' ? 'global' : 'entity:' . $row['entities_id'];
         if (!isset($this->pool[$key])) {
             if ($row['mode'] === 'global') {
                 $transport = Transport::fromDsn(GLPIMailer::buildDsn(true));
@@ -138,13 +158,7 @@ final class MultiSMTPRoutingTransport implements TransportInterface
                 $envelope = new Envelope(new \Symfony\Component\Mime\Address($row['envelope_sender']), $envelope->getRecipients());
             }
         }
-        Toolbox::logInFile('multismtp', "entity=$id profile=$key\n");
-        try {
-            return $this->pool[$key]->send($message, $envelope ?? null);
-        } catch (\Throwable $e) {
-            unset($this->pool[$key]);
-            throw $e;
-        }
+        return $this->pool[$key]->send($message, $envelope ?? null);
     }
 }
 final class MultiSMTPRoutingMailer extends GLPIMailer

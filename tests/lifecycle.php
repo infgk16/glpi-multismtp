@@ -71,3 +71,39 @@ $DB->rows = [['id' => 1,'entities_id' => 123,'mode' => 'inherit']];
 check(MultiSMTPConfig::read(123)['mode'] === 'inherit', 'explicit inheritance preserved');
 $DB->rows = [['id' => 1,'entities_id' => 123,'mode' => 'custom']];
 check(MultiSMTPConfig::read(123)['mode'] === 'custom', 'explicit custom mode preserved');
+
+class Config
+{
+    public static $level = null;
+    public static function getConfigurationValue($context, $name)
+    {
+        return self::$level;
+    }
+    public static function setConfigurationValues($context, $values): void
+    {
+        self::$level = $values['log_level'];
+    }
+}
+class Toolbox
+{
+    public static array $logs = [];
+    public static function logInFile($file, $message): void
+    {
+        self::$logs[] = $message;
+    }
+}
+require __DIR__ . '/../logger.php';
+check(MultiSMTPLogger::level() === 'errors', 'default log level');
+MultiSMTPLogger::delivery(1, 'global', false, microtime(true));
+check(Toolbox::$logs === [], 'errors level suppresses successful mail');
+MultiSMTPLogger::delivery(1, 'global', false, microtime(true), new RuntimeException('Authentication failed example.invalid confidential-marker'));
+check(count(Toolbox::$logs) === 1 && str_contains(Toolbox::$logs[0], 'reason=authentication') && !str_contains(Toolbox::$logs[0], 'confidential-marker') && !str_contains(Toolbox::$logs[0], 'example.invalid'), 'safe error category only');
+MultiSMTPLogger::audit(2, 1, 'password_changed');
+check(count(Toolbox::$logs) === 2, 'audit at errors level');
+MultiSMTPLogger::setLevel('off');
+MultiSMTPLogger::audit(2, 1, 'config_updated');
+check(count(Toolbox::$logs) === 2, 'off suppresses audit');
+MultiSMTPLogger::setLevel('verbose');
+MultiSMTPLogger::delivery(1, 'inherited:2', true, microtime(true));
+check(count(Toolbox::$logs) === 3 && str_contains(Toolbox::$logs[2], 'operation=test'), 'verbose test result');
+check(blocked(fn() => MultiSMTPLogger::setLevel('invalid')), 'invalid log level rejected');

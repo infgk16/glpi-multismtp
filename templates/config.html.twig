@@ -53,5 +53,19 @@
         <button type="submit" class="btn btn-secondary" name="action" value="test">{{ __('Test saved settings', 'multismtp') }}</button>
     {% endif %}
   </form>
+  {% if manage_logging %}
+    <hr>
+    <form method="post" action="{{ url }}">
+      <input type="hidden" name="entities_id" value="{{ entity_id }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+      <label for="msmtp-log-level">{{ __('Global logging level', 'multismtp') }}</label>
+      <select id="msmtp-log-level" class="form-select mb-2" name="log_level">
+        <option value="off"{% if log_level == 'off' %} selected{% endif %}>{{ __('Disabled', 'multismtp') }}</option>
+        <option value="errors"{% if log_level == 'errors' %} selected{% endif %}>{{ __('Errors and audit', 'multismtp') }}</option>
+        <option value="verbose"{% if log_level == 'verbose' %} selected{% endif %}>{{ __('Detailed logging', 'multismtp') }}</option>
+      </select>
+      <button type="submit" class="btn btn-primary" name="action" value="logging">{{ __('Save', 'multismtp') }}</button>
+    </form>
+  {% endif %}
 </div>
 {% endautoescape %}
