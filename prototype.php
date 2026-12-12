@@ -90,19 +90,23 @@ final class MultiSMTPRoutingTransport implements TransportInterface
         $started = microtime(true);
         $profile = 'unresolved';
         $key = null;
+        $connection = [];
         try {
             $row = MultiSMTPConfig::resolve($id);
             $key = $row['mode'] === 'global' ? 'global' : 'entity:' . $row['entities_id'];
             $profile = $row['mode'] === 'global' ? 'global' : ((int) $row['entities_id'] === $id ? 'custom' : 'inherited:' . (int) $row['entities_id']);
+            if ($row['mode'] === 'custom') {
+                $connection = array_intersect_key($row, array_flip(['host', 'port', 'security']));
+            }
             $result = $this->sendProfile($key, $row, $message);
         } catch (\Throwable $e) {
             if ($key !== null) {
                 unset($this->pool[$key]);
             }
-            MultiSMTPLogger::delivery($id, $profile, $test, $started, $e);
+            MultiSMTPLogger::delivery($id, $profile, $test, $started, $e, $connection);
             throw $e;
         }
-        MultiSMTPLogger::delivery($id, $profile, $test, $started);
+        MultiSMTPLogger::delivery($id, $profile, $test, $started, null, $connection);
         return $result;
     }
     private function sendProfile(string $key, array $row, Email $message): ?SentMessage

@@ -2,7 +2,7 @@
 
 function plugin_version_multismtp(): array
 {
-    return ['name' => 'MultiSMTP', 'version' => '0.9.3', 'author' => 'infgk16', 'license' => 'GPLv3+', 'homepage' => 'https://github.com/infgk16/glpi-multismtp', 'requirements' => ['glpi' => ['min' => '11.0.0','max' => '11.99.99']]];
+    return ['name' => 'MultiSMTP', 'version' => '0.9.4', 'author' => 'infgk16', 'license' => 'GPLv3+', 'homepage' => 'https://github.com/infgk16/glpi-multismtp', 'requirements' => ['glpi' => ['min' => '11.0.0','max' => '11.99.99']]];
 }
 function plugin_init_multismtp(): void
 {

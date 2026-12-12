@@ -1,4 +1,4 @@
-# MultiSMTP for GLPI — 0.9.3 (test release)
+# MultiSMTP for GLPI — 0.9.4 (test release)
 
 Entity-specific SMTP profiles with native GLPI notification queue and templates.
 Created and maintained by **infgk16**. Developed with assistance from OpenAI ChatGPT.
@@ -8,7 +8,7 @@ License: GPL-3.0-or-later. Target: GLPI 11, Symfony Mailer 6.4. This candidate r
 Entities without a saved profile use global GLPI settings. Select inheritance explicitly to use the parent profile, or custom SMTP to configure local settings. Existing saved profiles are preserved. Previously unconfigured entities that implicitly inherited a custom parent now use global SMTP; explicitly select inheritance if desired. Connection fields appear only in custom mode. Test mail uses saved settings.
 
 ## Logging
-Root entity > SMTP: global logging level, restricted to global configuration administrators. Default: errors and audit. Detailed adds successful SMTP submissions and duration; off disables the plugin log. See files/_log/multismtp.log (or configured GLPI log directory). Error categories are intentionally sanitized; no raw SMTP replies, addresses or credentials are recorded by this logger. Native GLPI logging is unchanged. For a Git checkout, compile updated translations with `msgfmt locales/ru_RU.po -o locales/ru_RU.mo` (and similarly for en_GB); release packages contain compiled translations.
+Root entity > SMTP: global logging level, restricted to global configuration administrators. Default: errors and audit. Detailed adds successful SMTP submissions and duration; off disables the plugin log. See files/_log/multismtp.log (or configured GLPI log directory). SMTP failures include numeric SMTP and enhanced status codes when available. Detailed logging includes validated custom SMTP host, port and encryption. Error categories are intentionally sanitized; no raw SMTP replies, addresses or credentials are recorded by this logger. Native GLPI logging is unchanged. For a Git checkout, compile updated translations with `msgfmt locales/ru_RU.po -o locales/ru_RU.mo` (and similarly for en_GB); release packages contain compiled translations.
 
 ## Upgrade
 Pause queue processing and notification creation (maintenance window), back up database and plugin directory, disable plugin, replace directory, install/update and enable. Do not uninstall during upgrade: uninstall deletes all SMTP profiles and passwords. Verify configuration before resuming mail. Existing active queue entries are tagged during installation/update.

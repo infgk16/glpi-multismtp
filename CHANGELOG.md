@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4 — Test release
+
+- Log SMTP response and enhanced status codes without raw server replies.
+- Classify SMTP rejections; include custom SMTP host, port and encryption only in detailed logging.
+
 ## 0.9.3 — Test release
 
 - Add global logging levels: off, errors and audit (default), detailed.
