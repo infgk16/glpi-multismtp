@@ -64,7 +64,7 @@ final class MultiSMTPConfig
     public static function read(int $id): array
     {
         global $DB;
-        $defaults = ['entities_id' => $id,'mode' => 'inherit','host' => '','port' => 587,'security' => 'starttls','username' => '','password' => '','verify_peer' => 1,'envelope_sender' => ''];
+        $defaults = ['entities_id' => $id,'mode' => 'global','host' => '','port' => 587,'security' => 'starttls','username' => '','password' => '','verify_peer' => 1,'envelope_sender' => ''];
         foreach ($DB->request(['FROM' => self::TABLE,'WHERE' => ['entities_id' => $id]]) as $row) {
             return $row + $defaults;
         }

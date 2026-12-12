@@ -64,3 +64,10 @@ check(MultiSMTPConfig::credentialsChanged($old, 'other.example.test', 465, 'ssl'
 check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 587, 'ssl', 'user'), 'port change');
 check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 465, 'starttls', 'user'), 'security change');
 check(MultiSMTPConfig::credentialsChanged($old, 'smtp.example.test', 465, 'ssl', 'other'), 'username change');
+
+$DB->rows = [];
+check(MultiSMTPConfig::read(123)['mode'] === 'global', 'unconfigured entity uses global SMTP');
+$DB->rows = [['id' => 1,'entities_id' => 123,'mode' => 'inherit']];
+check(MultiSMTPConfig::read(123)['mode'] === 'inherit', 'explicit inheritance preserved');
+$DB->rows = [['id' => 1,'entities_id' => 123,'mode' => 'custom']];
+check(MultiSMTPConfig::read(123)['mode'] === 'custom', 'explicit custom mode preserved');

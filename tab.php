@@ -23,7 +23,7 @@ class PluginMultismtpConfig extends CommonGLPI
         $effective = MultiSMTPConfig::resolve($id);
         $source = $effective['mode'] === 'global' ? __('Global GLPI settings', 'multismtp') : (string) (new Entity())->getTypeName(1) . ' #' . $effective['entities_id'];
         $fields = [
-            ['name' => 'mode','label' => __('Mode', 'multismtp'),'value' => $r['mode'],'options' => ['inherit' => __('Inherit', 'multismtp'),'global' => __('Global GLPI settings', 'multismtp'),'custom' => __('Custom SMTP', 'multismtp')]],
+            ['name' => 'mode','label' => __('Mode', 'multismtp'),'value' => $r['mode'],'options' => ['global' => __('Global GLPI settings', 'multismtp'),'inherit' => __('Inherit', 'multismtp'),'custom' => __('Custom SMTP', 'multismtp')]],
             ['name' => 'host','label' => __('SMTP host', 'multismtp'),'value' => $r['host'],'type' => 'text'],
             ['name' => 'port','label' => __('Port', 'multismtp'),'value' => $r['port'],'type' => 'number'],
             ['name' => 'security','label' => __('Encryption', 'multismtp'),'value' => $r['security'],'options' => ['none' => __('None (test only)', 'multismtp'),'starttls' => 'STARTTLS','ssl' => 'SSL/TLS']],

@@ -1,12 +1,15 @@
 {% autoescape 'html' %}
 <div class="card p-3">
   <h3>MultiSMTP</h3>
-  <form method="post" action="{{ url }}">
+  <form method="post" action="{{ url }}" data-multismtp-config>
     <input type="hidden" name="entities_id" value="{{ entity_id }}">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
     <fieldset{% if not editable %} disabled{% endif %}>
       <p class="text-muted">{{ __('Effective SMTP profile', 'multismtp') }}: {{ source }}</p>
       {% for field in fields %}
+        {% if loop.index == 2 %}
+          <fieldset data-multismtp-custom{% if fields[0].value != 'custom' %} class="d-none" disabled{% endif %}>
+        {% endif %}
         <div class="mb-2">
           <label for="msmtp-{{ field.name }}">{{ field.label }}</label>
           {% if field.options is defined %}
@@ -28,6 +31,7 @@
         <label class="d-block"><input type="checkbox" name="clear_password" value="1"> {{ __('Clear saved password', 'multismtp') }}</label>
       {% endif %}
       <p class="text-muted">{{ __('TLS certificate verification is mandatory.', 'multismtp') }}</p>
+      </fieldset>
       {% if editable %}
         <button type="submit" class="btn btn-primary" name="action" value="save">{{ __('Save', 'multismtp') }}</button>
       {% endif %}

@@ -2,12 +2,13 @@
 
 function plugin_version_multismtp(): array
 {
-    return ['name' => 'MultiSMTP', 'version' => '0.9.1', 'author' => 'infgk16', 'license' => 'GPLv3+', 'homepage' => 'https://github.com/infgk16/glpi-multismtp', 'requirements' => ['glpi' => ['min' => '11.0.0','max' => '11.99.99']]];
+    return ['name' => 'MultiSMTP', 'version' => '0.9.2', 'author' => 'infgk16', 'license' => 'GPLv3+', 'homepage' => 'https://github.com/infgk16/glpi-multismtp', 'requirements' => ['glpi' => ['min' => '11.0.0','max' => '11.99.99']]];
 }
 function plugin_init_multismtp(): void
 {
     global $PLUGIN_HOOKS;
     $PLUGIN_HOOKS['csrf_compliant']['multismtp'] = true;
+    $PLUGIN_HOOKS['add_javascript']['multismtp'] = ['js/config.js'];
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/prototype.php';
     require_once __DIR__ . '/tab.php';

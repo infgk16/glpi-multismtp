@@ -1,8 +1,11 @@
-# MultiSMTP for GLPI — 0.9.1 (test release)
+# MultiSMTP for GLPI — 0.9.2 (test release)
 
 Entity-specific SMTP profiles with native GLPI notification queue and templates.
 Created and maintained by **infgk16**. Developed with assistance from OpenAI ChatGPT.
 License: GPL-3.0-or-later. Target: GLPI 11, Symfony Mailer 6.4. This candidate requires integration testing on GLPI 11.0.6 before production deployment.
+
+## SMTP modes
+Entities without a saved profile use global GLPI settings. Select inheritance explicitly to use the parent profile, or custom SMTP to configure local settings. Existing saved profiles are preserved. Previously unconfigured entities that implicitly inherited a custom parent now use global SMTP; explicitly select inheritance if desired. Connection fields appear only in custom mode. Test mail uses saved settings.
 
 ## Upgrade
 Pause queue processing and notification creation (maintenance window), back up database and plugin directory, disable plugin, replace directory, install/update and enable. Do not uninstall during upgrade: uninstall deletes all SMTP profiles and passwords. Verify configuration before resuming mail. Existing active queue entries are tagged during installation/update.

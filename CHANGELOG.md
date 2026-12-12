@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.2 — Test release
+
+- Default to native GLPI SMTP for entities without a saved profile; inheritance is explicit.
+- Preserve all saved profiles, including explicit inheritance.
+- Hide and disable local SMTP fields outside custom mode; preserve saved credentials.
+- Add native mail icons to entity and profile tabs.
+
 ## 0.9.1 — Test release
 
 - Four SMTP permission levels; read access permits test mail using saved settings.
