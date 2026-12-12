@@ -1,4 +1,10 @@
 {% autoescape 'html' %}
+{# CSS fallback: mode switching must work even when plugin JavaScript is unavailable. #}
+<style>
+  form[data-multismtp-config]:has(select[name="mode"] option:checked:not([value="custom"])) [data-multismtp-custom] {
+    display: none;
+  }
+</style>
 <div class="card p-3">
   <h3>MultiSMTP</h3>
   <form method="post" action="{{ url }}" data-multismtp-config>
@@ -6,10 +12,16 @@
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
     <fieldset{% if not editable %} disabled{% endif %}>
       <p class="text-muted">{{ __('Effective SMTP profile', 'multismtp') }}: {{ source }}</p>
-      {% for field in fields %}
-        {% if loop.index == 2 %}
-          <fieldset data-multismtp-custom{% if fields[0].value != 'custom' %} class="d-none" disabled{% endif %}>
-        {% endif %}
+      <div class="mb-2">
+        <label for="msmtp-mode">{{ fields[0].label }}</label>
+        <select id="msmtp-mode" class="form-select" name="mode">
+          {% for value, label in fields[0].options %}
+            <option value="{{ value }}"{% if value == fields[0].value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <fieldset data-multismtp-custom>
+      {% for field in fields|slice(1) %}
         <div class="mb-2">
           <label for="msmtp-{{ field.name }}">{{ field.label }}</label>
           {% if field.options is defined %}

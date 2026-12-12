@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.5 — Test release
+
+- Fix SMTP mode switching in dynamically loaded entity tabs: native CSS controls visibility without depending on JavaScript events.
+- Keep local fields enabled for editable profiles so switching to custom mode cannot leave them disabled; the server ignores local connection values in other modes.
+
 ## 0.9.4 — Test release
 
 - Log SMTP response and enhanced status codes without raw server replies.
