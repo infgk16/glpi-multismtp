@@ -5,7 +5,7 @@ function plugin_multismtp_install(): bool
     global $DB;
     $ok = (bool) $DB->doQuery("CREATE TABLE IF NOT EXISTS `glpi_plugin_multismtp_configs` (
       `id` int unsigned NOT NULL AUTO_INCREMENT, `entities_id` int unsigned NOT NULL,
-      `mode` varchar(16) NOT NULL DEFAULT 'inherit', `host` varchar(255) NOT NULL DEFAULT '',
+      `mode` varchar(16) NOT NULL DEFAULT 'global', `host` varchar(255) NOT NULL DEFAULT '',
       `port` int unsigned NOT NULL DEFAULT 587, `security` varchar(16) NOT NULL DEFAULT 'starttls',
       `username` varchar(255) NOT NULL DEFAULT '', `password` text NOT NULL,
       `verify_peer` tinyint NOT NULL DEFAULT 1, `envelope_sender` varchar(255) NOT NULL DEFAULT '',
