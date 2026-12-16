@@ -21,9 +21,9 @@
   <authors><author>infgk16</author></authors>
   <versions>
     <version>
-      <num>1.0.0</num>
+      <num>0.9.7</num>
       <compatibility>~11.0.0</compatibility>
-      <download_url>https://github.com/infgk16/glpi-multismtp/releases/download/v1.0.0/glpi-multismtp-1.0.0.tar.gz</download_url>
+      <download_url>https://github.com/infgk16/glpi-multismtp/releases/download/v0.9.7/glpi-multismtp-0.9.7.tar.gz</download_url>
     </version>
   </versions>
   <langs><lang>en_GB</lang><lang>ru_RU</lang></langs>
