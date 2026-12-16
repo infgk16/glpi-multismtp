@@ -1,7 +1,7 @@
 name: Release archive
 on:
   push:
-    branches: ['develop']
+    branches: ['develop', 'main']
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -30,20 +30,61 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" == "v$version" ]]
           fi
+          python3 - "$version" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          version = sys.argv[1]
+          root = ET.parse('multismtp.xml').getroot()
+          assert root.findtext('key') == 'multismtp'
+          entries = [v for v in root.findall('versions/version') if v.findtext('num') == version]
+          assert len(entries) == 1, 'release version missing or duplicated in catalog XML'
+          assert entries[0].findtext('compatibility')
+          assert entries[0].findtext('download_url').endswith(f'/v{version}/glpi-multismtp-{version}.tar.gz')
+          PY
           mkdir -p dist
           staging=$(mktemp -d)
-          git archive --format=tar --prefix=multismtp/ HEAD -- setup.php hook.php config.php logger.php prototype.php profile.php tab.php front locales templates js LICENSE README.md README.ru.md CHANGELOG.md SECURITY.md | tar -xf - -C "$staging"
+          git archive --format=tar --prefix=multismtp/ HEAD -- setup.php hook.php config.php logger.php prototype.php profile.php tab.php front locales templates js images LICENSE README.md README.ru.md CHANGELOG.md SECURITY.md | tar -xf - -C "$staging"
           for po in "$staging"/multismtp/locales/*.po; do
-            msgfmt "$po" -o "${po%.po}.mo"
+            msgfmt --check "$po" -o "${po%.po}.mo"
           done
           tar -cf - -C "$staging" multismtp | gzip -n > "dist/glpi-multismtp-$version.tar.gz"
           (cd dist && sha256sum *.tar.gz > SHA256SUMS)
       - name: Verify package
         run: |
           (cd dist && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import glob, tarfile
+          with tarfile.open(glob.glob('dist/*.tar.gz')[0], 'r:gz') as archive:
+              members = archive.getmembers()
+              assert all(m.name == 'multismtp' or m.name.startswith('multismtp/') for m in members)
+              assert all(m.isfile() or m.isdir() for m in members)
+              assert all('..' not in m.name.split('/') for m in members)
+              names = set(archive.getnames())
+              for name in ['setup.php', 'hook.php', 'LICENSE', 'locales/en_GB.mo', 'locales/ru_RU.mo', 'images/logo.png']:
+                  assert 'multismtp/' + name in names, name
+          PY
           tar -tzf dist/*.tar.gz
       - uses: actions/upload-artifact@v4
         with:
           name: multismtp-package
           path: dist/
           if-no-files-found: error
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: multismtp-package
+          path: dist
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "MultiSMTP $version" --generate-notes dist/*.tar.gz dist/SHA256SUMS

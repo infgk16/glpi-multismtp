@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 — First stable release
+
+- Promote the production-tested 0.9.5 baseline; no SMTP transport, database schema or permissions changes.
+- Target GLPI 11.0.x; narrow the version constraint to this maintained release series.
+- Prepare bilingual catalog metadata, logo, installation and publication documentation.
+- Build validated versioned archives with compiled translations and SHA-256 checksums; publish assets on matching version tags.
+- GLPI Marketplace approval is not yet granted.
+
 ## 0.9.5 — Test release
 
 - Fix SMTP mode switching in dynamically loaded entity tabs: native CSS controls visibility without depending on JavaScript events.
