@@ -1,0 +1,83 @@
+{% autoescape 'html' %}
+{# CSS fallback: mode switching must work even when plugin JavaScript is unavailable. #}
+<style>
+  form[data-multismtp-config]:has(select[name="mode"] option:checked:not([value="custom"])) [data-multismtp-custom] {
+    display: none;
+  }
+</style>
+<div class="card p-3">
+  <h3>MultiSMTP</h3>
+  <form method="post" action="{{ url }}" data-multismtp-config>
+    <input type="hidden" name="entities_id" value="{{ entity_id }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+    <fieldset{% if not editable %} disabled{% endif %}>
+      <p class="text-muted">{{ __('Effective SMTP profile', 'multismtp') }}: {{ source }}</p>
+      <div class="mb-2">
+        <label for="msmtp-mode">{{ fields[0].label }}</label>
+        <select id="msmtp-mode" class="form-select" name="mode">
+          {% for value, label in fields[0].options %}
+            <option value="{{ value }}"{% if value == fields[0].value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <fieldset data-multismtp-custom>
+      {% for field in fields|slice(1) %}
+        <div class="mb-2">
+          <label for="msmtp-{{ field.name }}">{{ field.label }}</label>
+          {% if field.options is defined %}
+            <select id="msmtp-{{ field.name }}" class="form-select" name="{{ field.name }}">
+              {% for value, label in field.options %}
+                <option value="{{ value }}"{% if value == field.value %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input id="msmtp-{{ field.name }}" class="form-control" name="{{ field.name }}" type="{{ field.type }}" value="{{ field.value }}" autocomplete="off">
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if editable %}
+        <div class="mb-2">
+          <label for="msmtp-password">{{ __('Password (empty = keep saved)', 'multismtp') }}</label>
+          <input id="msmtp-password" class="form-control" name="password" type="password" value="" autocomplete="new-password">
+        </div>
+        <label class="d-block"><input type="checkbox" name="clear_password" value="1"> {{ __('Clear saved password', 'multismtp') }}</label>
+      {% endif %}
+      <p class="text-muted">{{ __('TLS certificate verification is mandatory.', 'multismtp') }}</p>
+      </fieldset>
+      {% if editable %}
+        <button type="submit" class="btn btn-primary" name="action" value="save">{{ __('Save', 'multismtp') }}</button>
+      {% endif %}
+    </fieldset>
+    {% if not editable and rotate %}
+      <hr>
+      <div class="mb-2">
+        <label for="msmtp-rotate">{{ __('New SMTP password', 'multismtp') }}</label>
+        <input id="msmtp-rotate" class="form-control" name="password" type="password" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary" name="action" value="password">{{ __('Change password', 'multismtp') }}</button>
+    {% endif %}
+    {% if testable %}
+        <hr>
+        <div class="mb-2">
+          <label for="msmtp-test_to">{{ __('Test recipient', 'multismtp') }}</label>
+          <input id="msmtp-test_to" class="form-control" name="test_to" type="email" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-secondary" name="action" value="test">{{ __('Test saved settings', 'multismtp') }}</button>
+    {% endif %}
+  </form>
+  {% if manage_logging %}
+    <hr>
+    <form method="post" action="{{ url }}">
+      <input type="hidden" name="entities_id" value="{{ entity_id }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+      <label for="msmtp-log-level">{{ __('Global logging level', 'multismtp') }}</label>
+      <select id="msmtp-log-level" class="form-select mb-2" name="log_level">
+        <option value="off"{% if log_level == 'off' %} selected{% endif %}>{{ __('Disabled', 'multismtp') }}</option>
+        <option value="errors"{% if log_level == 'errors' %} selected{% endif %}>{{ __('Errors and audit', 'multismtp') }}</option>
+        <option value="verbose"{% if log_level == 'verbose' %} selected{% endif %}>{{ __('Detailed logging', 'multismtp') }}</option>
+      </select>
+      <button type="submit" class="btn btn-primary" name="action" value="logging">{{ __('Save', 'multismtp') }}</button>
+    </form>
+  {% endif %}
+</div>
+{% endautoescape %}

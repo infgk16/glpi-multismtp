@@ -1,3 +1,51 @@
+# Changelog
+
+## 0.9.7 — First public release
+
+- Package the maintainer-tested 0.9.5 baseline; no SMTP transport, database schema or permissions changes.
+- Target GLPI 11.0.x; narrow the version constraint to this maintained release series.
+- Prepare bilingual catalog metadata, logo, installation and publication documentation.
+- Build validated versioned archives with compiled translations and SHA-256 checksums; publish assets on matching version tags.
+- GLPI Marketplace approval is not yet granted; reserve 1.0.0 for wider validation.
+
+## 0.9.5 — Test release
+
+- Fix SMTP mode switching in dynamically loaded entity tabs: native CSS controls visibility without depending on JavaScript events.
+- Keep local fields enabled for editable profiles so switching to custom mode cannot leave them disabled; the server ignores local connection values in other modes.
+
+## 0.9.4 — Test release
+
+- Log SMTP response and enhanced status codes without raw server replies.
+- Classify SMTP rejections; include custom SMTP host, port and encryption only in detailed logging.
+
+## 0.9.3 — Test release
+
+- Add global logging levels: off, errors and audit (default), detailed.
+- Log SMTP submission outcome, duration, effective profile and sanitized failure categories.
+- Audit successful entity configuration and password changes without logging secrets.
+
+## 0.9.2 — Test release
+
+- Default to native GLPI SMTP for entities without a saved profile; inheritance is explicit.
+- Preserve all saved profiles, including explicit inheritance.
+- Hide and disable local SMTP fields outside custom mode; preserve saved credentials.
+- Add native mail icons to entity and profile tabs.
+
+## 0.9.1 — Test release
+
+- Four SMTP permission levels; read access permits test mail using saved settings.
+- Separate password rotation permission, limited to local authenticated SMTP profiles and native entity update rights.
+- Preserve existing permission masks and database schema.
+- Extend access tests and translations.
+
+## 0.9.0 — Test release
+
+- Render entity and profile forms using GLPI Twig templates.
+- Reject malformed SMTP configuration inputs.
+- Add release archive workflow, SHA256 checksums and draft catalog metadata.
+- Document unsupported mailer combinations and remaining integration checks.
+- No database schema changes. Not yet approved for production or Marketplace.
+
 ## 0.5.0
 
 - Retag pending notifications on activation.
@@ -15,7 +63,6 @@
 - Global administrators can delegate SMTP management; existing grants preserved on upgrade.
 - Read-only UI and server-side write/test checks.
 
-# Changelog
 
 ## 0.4.0 — Development release
 - Restrict SMTP configuration and test sending to configuration administrators with root and target entity access and entity update permission.

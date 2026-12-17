@@ -98,3 +98,30 @@ msgstr ""
 "Предоставляйте право изменения только доверенным пользователям: настройки"
 " SMTP позволяют инициировать исходящие сетевые подключения."
 
+
+msgid "Read and test"
+msgstr "Чтение и тестирование"
+
+msgid "Read, test and change password"
+msgstr "Чтение, тестирование и смена пароля"
+
+msgid "Full access"
+msgstr "Полный доступ"
+
+msgid "New SMTP password"
+msgstr "Новый пароль SMTP"
+
+msgid "Change password"
+msgstr "Изменить пароль"
+
+msgid "Global logging level"
+msgstr "Глобальный уровень журналирования"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Errors and audit"
+msgstr "Ошибки и аудит"
+
+msgid "Detailed logging"
+msgstr "Подробный журнал"
