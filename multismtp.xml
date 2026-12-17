@@ -33,4 +33,8 @@
     <en><tag>smtp</tag><tag>email</tag><tag>notifications</tag><tag>msp</tag></en>
     <ru><tag>smtp</tag><tag>почта</tag><tag>уведомления</tag><tag>аутсорсинг</tag></ru>
   </tags>
+  <screenshots>
+    <screenshot>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/images/entity-smtp.webp</screenshot>
+    <screenshot>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/images/profile-rights.webp</screenshot>
+  </screenshots>
 </root>

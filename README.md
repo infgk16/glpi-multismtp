@@ -36,6 +36,18 @@ The plugin changes **outgoing email transport**, not inbound mail receivers, tic
 - English and Russian interfaces.
 - No modification of GLPI core and no separate SMTP relay or daemon required.
 
+## Screenshots
+
+### Individual SMTP settings
+
+![Entity SMTP configuration](images/entity-smtp.webp)
+
+Example configuration with demonstration credentials. The selected Custom SMTP mode has not yet been saved, so the effective profile still shows the global GLPI settings.
+
+### Profile permissions
+
+![MultiSMTP profile permissions](images/profile-rights.webp)
+
 ## Compatibility
 
 | Component | Support |
