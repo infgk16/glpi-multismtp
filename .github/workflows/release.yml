@@ -70,12 +70,15 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && github.event_name == 'push')
     needs: package
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: multismtp-package
@@ -86,5 +89,36 @@ jobs:
         shell: bash
         run: |
           (cd dist && sha256sum -c SHA256SUMS)
-          version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "MultiSMTP $version" --generate-notes dist/*.tar.gz dist/SHA256SUMS
+          archive=(dist/glpi-multismtp-*.tar.gz)
+          [[ ${#archive[@]} == 1 && -f "${archive[0]}" ]]
+          version="${archive[0]#dist/glpi-multismtp-}"
+          version="${version%.tar.gz}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          args=(--verify-tag)
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            # Explicit maintainer opt-in: the marker must match the packaged version.
+            if [[ ! -f .github/release-version || "$(cat .github/release-version)" != "$version" ]]; then
+              echo "No release requested for $version"
+              exit 0
+            fi
+            # Do not reuse a tag created against a different commit.
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+              target=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+              if [[ "$target" != "$GITHUB_SHA" ]]; then
+                if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+                  echo "Release $tag already exists; not replacing it"
+                  exit 0
+                fi
+                echo "Tag $tag points to a different commit" >&2
+                exit 1
+              fi
+            else
+              args=(--target "$GITHUB_SHA")
+            fi
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists; not replacing it"
+            exit 0
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" "${args[@]}" --title "MultiSMTP $version" --generate-notes "${archive[0]}" dist/SHA256SUMS
