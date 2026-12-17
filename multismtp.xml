@@ -6,18 +6,19 @@
   <logo>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/images/logo.png</logo>
   <description>
     <short>
-      <en>Entity-specific SMTP profiles for GLPI.</en>
-      <ru>Индивидуальные настройки SMTP для организаций GLPI.</ru>
+      <en>Separate outgoing SMTP servers and accounts for each GLPI entity.</en>
+      <ru>Отдельные SMTP-серверы и учётные записи для организаций GLPI.</ru>
     </short>
     <long>
-      <en>Configure separate outbound SMTP servers and accounts per GLPI entity. Use global settings, explicitly inherit a parent profile or configure an individual profile. Includes TLS, delegated permissions, test mail, sanitized logging and integration with the native notification queue. No GLPI core modifications are required.</en>
-      <ru>Настройка отдельных исходящих SMTP-серверов и учётных записей для организаций GLPI. Глобальный режим, явное наследование или индивидуальные настройки; TLS, разграничение прав, тестовая отправка, журналирование и штатная очередь уведомлений. Изменения ядра GLPI не требуются.</ru>
+      <en>MultiSMTP lets managed service providers (MSPs), IT outsourcing companies and multi-entity organizations send GLPI email notifications through separate SMTP servers and accounts within a single GLPI installation. Each entity can use global settings, explicitly inherit a parent profile or configure its own SMTP. Features include TLS/STARTTLS, encrypted password storage, delegated permissions, test email, delivery and audit logging, and native GLPI notification queue integration. Outgoing mail only; no GLPI core modifications or external relay required.</en>
+      <ru>MultiSMTP позволяет ИТ-аутсорсинговым компаниям, MSP и организациям с несколькими подразделениями отправлять уведомления через разные SMTP-серверы и почтовые учётные записи в одной инсталляции GLPI. Для каждой организации доступны глобальные настройки, явное наследование или индивидуальный профиль SMTP. TLS/STARTTLS, шифрование паролей, разграничение прав, тестовые письма, журналирование доставки и аудита, штатная очередь GLPI. Только исходящая почта; изменения ядра GLPI и внешний SMTP-релей не требуются.</ru>
     </long>
   </description>
   <homepage>https://github.com/infgk16/glpi-multismtp</homepage>
   <download>https://github.com/infgk16/glpi-multismtp/releases</download>
   <issues>https://github.com/infgk16/glpi-multismtp/issues</issues>
   <readme>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/README.md</readme>
+  <changelog>https://raw.githubusercontent.com/infgk16/glpi-multismtp/main/CHANGELOG.md</changelog>
   <authors><author>infgk16</author></authors>
   <versions>
     <version>
@@ -29,7 +30,7 @@
   <langs><lang>en_GB</lang><lang>ru_RU</lang></langs>
   <license>GPL v3+</license>
   <tags>
-    <en><tag>smtp</tag><tag>notifications</tag></en>
-    <ru><tag>smtp</tag><tag>уведомления</tag></ru>
+    <en><tag>smtp</tag><tag>email</tag><tag>notifications</tag><tag>msp</tag></en>
+    <ru><tag>smtp</tag><tag>почта</tag><tag>уведомления</tag><tag>аутсорсинг</tag></ru>
   </tags>
 </root>
